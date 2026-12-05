@@ -3,11 +3,16 @@ name = "bis-2nd-round"
 version = "0.1.0"
 requires-python = "==3.11.*"  # PySpark 3.5 doesn't support Python 3.12+
 dependencies = [
-    "pip>=26.3",
-    "pyspark>=3.5,<3.6",
+    "pyspark==3.5.10",
 ]
 
 [dependency-groups]
 dev = [
     "ipykernel>=7.4.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
 ]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
