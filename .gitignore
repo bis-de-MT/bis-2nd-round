@@ -224,3 +224,6 @@ __marimo__/
 
 
 Coding Exercise - Data Engineer.docx
+.claude/
+spark-warehouse/
+.DS_Store

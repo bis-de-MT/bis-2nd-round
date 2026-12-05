@@ -1,8 +1,13 @@
 [project]
 name = "bis-2nd-round"
 version = "0.1.0"
-requires-python = ">=3.12"
+requires-python = "==3.11.*"  # PySpark 3.5 doesn't support Python 3.12+
 dependencies = [
-    "pandas>=3.1.2",
-    "pyspark>=4.3.0",
+    "pip>=26.3",
+    "pyspark>=3.5,<3.6",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
 ]
