@@ -25,8 +25,9 @@
 ### Orders
 
 * no null invoices
-* 3 types of invoices: normal, cancelled (starting with C), and invoices starting with A with StockCode B and Customer null. For cancelled invoices, quantity is always negative
+* 3 types of invoices: normal, cancelled (starting with C), and invoices starting with A with StockCode B and Customer null. For cancelled invoices, quantity is always negative. There are however 1336 instances of negative quantities even tho prefix isnt C.
 * Open question: InvoiceNo, StockCode, CustomerID would have appeared to be a composite key. However there are examples where we have duplications on this key (e.g. `555524|22698|16923`). Given that we have the quantity, why is this happening? Is it a duplication at export level or for some reason it can happen that multiple items bought in the same invoice are not collapsed into one row and increase the quantity?
+* we have 5429 duplicated invoice lines
 * important to standardise the case of StockCode between orders and products.
 * Invoice date:
   * 2 examples of potentially malformed rows (`15/5/2011 14:48` and `1/11/2011 12:90|`)
