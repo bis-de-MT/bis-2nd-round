@@ -15,4 +15,3 @@ def build_session():
         .getOrCreate()
     )
     return session
-

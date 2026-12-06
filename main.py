@@ -2,6 +2,7 @@ import logging
 
 from pipeline.bronze import ingest_bronze
 from pipeline.silver import ingest_silver
+from pipeline.gold import ingest_gold
 from pipeline.session import build_session
 import os
 
@@ -11,6 +12,7 @@ def main() -> None:
 
     bronze_folder = os.path.join('output', 'bronze')
     silver_folder = os.path.join('output', 'silver')
+    gold_folder = os.path.join('output', 'gold')
 
     # bronze
     ingest_bronze(spark, input_folder='raw', output_folder=bronze_folder)
@@ -18,6 +20,8 @@ def main() -> None:
     # silver
     ingest_silver(spark, input_folder=bronze_folder, output_folder=silver_folder)
 
+    # gold
+    ingest_gold(spark, input_folder=silver_folder, output_folder=gold_folder)
     spark.stop()
 
 

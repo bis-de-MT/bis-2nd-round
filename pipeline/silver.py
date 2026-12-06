@@ -1,8 +1,8 @@
 from pyspark.sql import SparkSession, functions as F, DataFrame, Window
 import logging
 import os
-import datetime
-from pyspark.sql.types import StringType, StructField, StructType, IntegerType, FloatType, DecimalType
+from pyspark.sql.types import DecimalType
+from .common import read_parquet
 
 logger = logging.getLogger(__name__)
 
@@ -10,13 +10,6 @@ FEE_CODES = ['M','S','B','D','C2','DOT','PADS','POST','CRUK','AMAZONFEE','BANK C
 
 # Common 
 
-def read_bronze(spark: SparkSession, path: str) -> DataFrame:
-    '''
-    Read parquet into dataframe.
-    '''
-    logger.info(f'Reading from {path}')
-    df = spark.read.parquet(path)
-    return df
 
 
 # Customers 
@@ -52,7 +45,7 @@ def silver_customers(
     Read customer bronze, write customer silver
     '''
     
-    df = read_bronze(
+    df = read_parquet(
         spark,
         os.path.join(input_folder, 'customers.parquet'),
     )
@@ -76,7 +69,7 @@ def silver_products(
     Read products bronze, write products silver
     '''
     
-    df = read_bronze(
+    df = read_parquet(
         spark,
         os.path.join(input_folder, 'products.parquet'),
     )
@@ -211,7 +204,7 @@ def silver_orders(
     Read orders bronze, write orders silver
     '''
     
-    df = read_bronze(
+    df = read_parquet(
         spark,
         os.path.join(input_folder, 'orders.parquet'),
     )
