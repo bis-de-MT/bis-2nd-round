@@ -3,6 +3,7 @@ import logging
 from pipeline.bronze import ingest_bronze
 from pipeline.silver import ingest_silver
 from pipeline.gold import ingest_gold
+from pipeline.queries import run_queries
 from pipeline.session import build_session
 import os
 
@@ -22,6 +23,10 @@ def main() -> None:
 
     # gold
     ingest_gold(spark, input_folder=silver_folder, output_folder=gold_folder)
+    
+    # run queries
+    run_queries(spark, silver_folder=silver_folder, gold_folder=gold_folder)
+    
     spark.stop()
 
 
