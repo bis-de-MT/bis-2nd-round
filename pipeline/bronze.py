@@ -3,8 +3,7 @@ import logging
 import os
 import datetime
 from pyspark.sql.types import StringType, StructField, StructType, IntegerType, FloatType
-spark = SparkSession.builder.master("local[*]").appName("bis").getOrCreate()
-spark.conf.set("spark.sql.sources.partitionOverwriteMode", "dynamic")
+
 logger = logging.getLogger(__name__)
 
 
@@ -21,13 +20,9 @@ def read_raw_csv(spark: SparkSession, path: str, schema: StructType, options: di
         df = spark.read.schema(
             schema
         ).csv(path)   
-    logger.info(f'Read {df.count()} rows')
     return df
 
-def write_parquet(df: DataFrame, path: str) -> None:
-    
-    df.write.mode("overwrite").partitionBy("delivery_date").parquet(path)
-    logger.info(f'Written {df.count()} rows to {path}')
+
 
 
 def add_metadata(df: DataFrame) -> DataFrame:
@@ -48,7 +43,7 @@ def ingest_raw(spark, schema: StructType, input_path: str, output_path: str, opt
         options
     )
     df = add_metadata(df)
-    write_parquet(df, output_path)
+    write_parquet_bronze(df, output_path)
 
     
 def ingest_bronze(spark, input_folder: str, output_folder: str) -> None:
@@ -76,8 +71,8 @@ def ingest_bronze(spark, input_folder: str, output_folder: str) -> None:
             StructField("Description", StringType()),
             StructField("UnitPrice", StringType())
         ]),
-        os.path.join('raw', 'products.csv'),
-        os.path.join('output', 'bronze', 'products.parquet'),
+        os.path.join(input_folder, 'products.csv'),
+        os.path.join(output_folder, 'products.parquet'),
         {"header": True, "escape": '"'}
 
     )
@@ -98,4 +93,7 @@ def ingest_bronze(spark, input_folder: str, output_folder: str) -> None:
     )
 
 
-
+def write_parquet_bronze(df: DataFrame, path: str) -> None:
+    
+    df.write.mode("overwrite").partitionBy("delivery_date").parquet(path)
+    logger.info(f'Written to {path}')

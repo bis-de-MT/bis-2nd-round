@@ -229,3 +229,4 @@ spark-warehouse/
 .DS_Store
 
 output/
+analysis/tests.ipynb
