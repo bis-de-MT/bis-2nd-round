@@ -24,7 +24,7 @@ def revenue_distribution_by_country(spark) -> DataFrame:
         join dim_customer using (customer_key)
         where line_type = 'sale'
         group by country
-        order by sales_volume_pct desc
+        order by revenue desc
     ''')
 
 def average_unit_price_vs_sales_volume(spark) -> DataFrame:
