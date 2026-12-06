@@ -1,9 +1,10 @@
-from pyspark.sql import functions as F
-from decimal import Decimal
 from datetime import datetime
+from decimal import Decimal
 
+from pyspark.sql import functions as F
 
 from pipeline.gold import build_fact_order_line
+
 
 def test_build_fact_order_line(spark):
     dim_customer = spark.createDataFrame([

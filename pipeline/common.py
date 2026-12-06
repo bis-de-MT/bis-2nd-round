@@ -1,8 +1,6 @@
-from pyspark.sql import SparkSession, functions as F, DataFrame, Window
 import logging
-import os
-import datetime
-from pyspark.sql.types import StringType, StructField, StructType, IntegerType, FloatType
+
+from pyspark.sql import DataFrame, SparkSession
 
 logger = logging.getLogger(__name__)
 

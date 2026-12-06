@@ -1,5 +1,6 @@
 from pyspark.sql import functions as F
 
+
 def test_spark(spark):
     department = spark.createDataFrame([
         {"id": 1, "name": "PySpark"},

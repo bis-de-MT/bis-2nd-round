@@ -1,8 +1,10 @@
-from pyspark.sql import SparkSession, functions as F, DataFrame, Window
 import logging
 import os
-import datetime
-from pyspark.sql.types import StringType, StructField, StructType, IntegerType, FloatType
+from datetime import date
+
+from pyspark.sql import DataFrame, SparkSession
+from pyspark.sql import functions as F
+from pyspark.sql.types import StringType, StructField, StructType
 
 logger = logging.getLogger(__name__)
 
@@ -29,7 +31,7 @@ def add_metadata(df: DataFrame) -> DataFrame:
     '''
     Add ingestion metadata
     '''
-    return df.withColumn('delivery_date', F.lit("2026-12-05").cast("date"))
+    return df.withColumn('delivery_date', F.lit(date.today().isoformat()).cast("date"))
 
 
 def ingest_raw(spark, schema: StructType, input_path: str, output_path: str, options: dict = None) -> None:
@@ -87,8 +89,8 @@ def ingest_bronze(spark, input_folder: str, output_folder: str) -> None:
             StructField('InvoiceDate', StringType()),
             StructField('CustomerID', StringType())]
          ),
-        os.path.join('raw', 'orders.csv'),
-        os.path.join('output', 'bronze', 'orders.parquet'),
+        os.path.join(input_folder, 'orders.csv'),
+        os.path.join(output_folder, 'orders.parquet'),
         {"header": True}
     )
 

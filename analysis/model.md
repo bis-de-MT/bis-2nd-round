@@ -2,28 +2,32 @@ Gold
 
 ```mermaid
 erDiagram
-    DIM_PRODUCTS ||--o{ FACT_ORDERS : "product_key"
-    DIM_CUSTOMERS ||--o{ FACT_ORDERS : "customer_key"
-    DIM_CUSTOMERS {
+    dim_product ||--o{ fact_order_line : "product_key"
+    dim_customer ||--o{ fact_order_line : "customer_key"
+    dim_customer {
         string customer_key PK "generated"
         string customer_id
         string country
+        bool has_multiple_countries
     }
-    DIM_PRODUCTS {
+    dim_product {
         string product_key PK "generated"
         string stock_code
         decimal unit_price
         string description 
+        string product_type
+      
     }
-    FACT_ORDERS {
+    fact_order_line {
         string line_key PK "generated" 
         string product_key
         string customer_key
         string invoice_no 
-        string line_type "cancellation, correction, ..."
+        string line_type "debt adjustmenent, cancellation, stock adjustment, fees"
         decimal line_amount
         int quantity
-        datetime invoice_date
+        decimal unit_price
+        timestamp invoice_ts
     }
 ```
 
@@ -37,14 +41,13 @@ erDiagram
     * take the one with non-null description
     * if this doesn't solve:
       * take the upper case descriptions
-      * we're still left with 437 duplications.
       * if no capitalized description, fall back to lowest price available. I understand this choice is arbitrary but with the time available I have not enough business context to make a more substantiated choice, at least it's deterministic
 
-| Issue                                            | Decision                                                                                                                                                                                                                                       | Rows affected |
-| ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
-| Repeated identical order lines                   | remove them. Quantity exists and assumption is those are duplicated exports.                                                                                                                                                                   | 5429          |
-| Several prices per stock code                    | Keep one with aforementioned logic                                                                                                                                                                                                             |               |
-| Customers with two countries                     | Keep one country. Alphabetical order                                                                                                                                                                                                           |               |
-| Order lines without a customer                   | Replace nulls with "unknown". We keep those lines.                                                                                                                                                                                             |               |
-| Line types (sale, cancellation, adjustment, fee) | 1. when C*  --> cancellation <br />2. when No C prefix and negatie quantity --> internal adjustmenet <br />3. when A* --> Adjustement <br />4. when No prefix, negative quantity and product in [postage, carriage, bank charges] --> Fees |               |
-| Corrupt timestamps                               | Not kept.                                                                                                                                                                                                                                      | 2             |
+| Issue                                            | Decision                                                                                                                                                                              | Rows affected |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
+| Repeated identical order lines                   | remove them. Quantity exists and assumption is those are duplicated exports.                                                                                                          | 5429          |
+| Several prices per stock code                    | Keep one with aforementioned logic                                                                                                                                                    |               |
+| Customers with two countries                     | Keep one country. Alphabetical order                                                                                                                                                  | 8             |
+| Order lines without a customer                   | Replace nulls with "unknown". We keep those lines.                                                                                                                                    |               |
+| Line types (sale, cancellation, adjustment, fee) | In order:<br />1. when A* --> adjustment<br />2. when C*  --> cancellation<br />3. when negative quantity --> internal adjustment <br />4. when product in STOCK_FEE list --> Fees |               |
+| Corrupt timestamps                               | Not kept.                                                                                                                                                                             | 2             |

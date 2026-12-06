@@ -1,11 +1,12 @@
 import logging
+import os
 
 from pipeline.bronze import ingest_bronze
-from pipeline.silver import ingest_silver
 from pipeline.gold import ingest_gold
 from pipeline.queries import run_queries
 from pipeline.session import build_session
-import os
+from pipeline.silver import ingest_silver
+
 
 def main() -> None:
     logging.basicConfig(level=logging.INFO)

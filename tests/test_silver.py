@@ -1,5 +1,5 @@
-from pyspark.sql import functions as F
-from pipeline.silver import clean_customers, reject_customers, clean_orders
+from pipeline.silver import clean_customers, clean_orders, reject_customers
+
 
 def test_clean_customers(spark):
     df = spark.createDataFrame(
