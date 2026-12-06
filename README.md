@@ -4,11 +4,13 @@
 
 1. Requires Java 17 (for Spark) and [uv](https://docs.astral.sh/uv/).
 2. `uv sync`
-3. `uv run pytest` to see results of all the tests I wrote
-4. `uv run main.py` to run the pipeline end to end. Queries results should display in the terminal:
+3. `uv run pre-commit install` # optional: runs ruff on every commit
+4. `uv run pytest` to see results of all the tests I wrote
+5. `uv run main.py` to run the pipeline end to end. Queries results should display in the terminal
+
 
 ```
-INFO:pipeline.queries:Top 10 countries by number of customers                   
+INFO:pipeline.queries:Top 10 countries by number of customers                 
 +--------------+-----------+-------------+
 |       country|n_customers|customers_pct|
 +--------------+-----------+-------------+
@@ -80,7 +82,6 @@ INFO:pipeline.queries:Top 3 price drops in the last month
 |stock_code|current_unit_price|latest_date|previous_unit_price|unit_price_drop|
 +----------+------------------+-----------+-------------------+---------------+
 +----------+------------------+-----------+-------------------+---------------+
-
 ```
 
 ## How I worked
@@ -93,7 +94,9 @@ INFO:pipeline.queries:Top 3 price drops in the last month
 
 * **analysis/**
   * **model.md** contains the simple mermaid star schema and decisions table
-  * **notes.ipynb** contains my EDA and along the ride I've noted findings in **notes.md**
+  * **notes.ipynb** contains my EDA
+  * **notes.md** contains findings while exploring data in notes.ipynb
+  * **data_quality.md** contains implemented rules and rules I'd add
 * **pipeline/** contains the raw, silver, gold code and the 4 queries
 * **tests/** contains the tests
 * **main.py** calls the wrappers and execute the entire pipeline end to end
