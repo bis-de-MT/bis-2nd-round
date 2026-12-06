@@ -5,6 +5,7 @@ from pyspark.sql import SparkSession
 
 os.environ.setdefault("PYSPARK_PYTHON", sys.executable)
 
+
 def build_session():
     session = (
         SparkSession.builder.master("local[2]")
